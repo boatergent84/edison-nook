@@ -31,6 +31,7 @@ const links = [
   ["Why Book Direct", "/compare"],
   ["FAQs & Policies", "/faq"],
   ["Contact", "/contact"],
+  ["Guest Guide", "/guests"],
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,11 +41,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">Skip to content</a>
         <header className="header shell">
           <Link className="brand" href="/">Edison <em>Nook</em><small>Northern Michigan</small></Link>
-          <nav aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label="Main navigation">
             {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-            <Link href="/guests">Guest Guide</Link>
           </nav>
-          <Link className="button" href="/book">Opening Jan 2027</Link>
+          <Link className="button header-cta" href="/book">Plan Your Stay</Link>
+          <details className="mobile-menu">
+            <summary><span className="menu-icon" aria-hidden="true" />Menu</summary>
+            <nav aria-label="Mobile navigation">
+              {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+              <a href="/book">Plan Your Stay</a>
+            </nav>
+          </details>
         </header>
         <div className="prelaunch-banner" role="status">Planned opening: January 2027 <span>·</span> Reservations are not open yet</div>
         <main id="content">{children}</main>
@@ -53,7 +60,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div><Link className="brand" href="/">Edison <em>Nook</em></Link><p>Boyne Falls / Petoskey · Northern Michigan</p></div>
             <nav aria-label="Footer navigation">
               {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-              <Link href="/guests">Guest Guide</Link>
             </nav>
           </div>
         </footer>

@@ -29,7 +29,7 @@ export default function Home() {
           <Image
             src={houseExterior}
             alt="Edison Nook’s white farmhouse with two stacked porches"
-            sizes="(max-width: 790px) 85vw, 40vw"
+            sizes="(max-width: 790px) 80vw, 40vw"
             priority
           />
         </div>
