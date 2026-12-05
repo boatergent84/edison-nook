@@ -47,19 +47,26 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 .hero-art {
   position: relative;
   min-height: 18rem;
-  aspect-ratio: 1.05;
+  aspect-ratio: 1.32;
   overflow: hidden;
+  border: 1px solid rgb(173 139 71 / .68);
   background: radial-gradient(ellipse at 28% 20%, #29435d, var(--navy) 65%);
-  outline: 1px solid #b99c64;
-  outline-offset: -.9rem;
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: .75rem;
+  z-index: 1;
+  border: 1px solid rgb(214 186 128 / .82);
+  pointer-events: none;
 }
 .hero-art img {
   position: absolute;
   top: 50%;
   left: 50%;
   width: calc(100% - 2.5rem);
-  height: 122%;
-  transform: translate(-50%, -50%) scale(.9);
+  height: calc(100% - 2.5rem);
+  transform: translate(-50%, -50%);
   object-fit: contain;
 }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
@@ -138,11 +145,15 @@ footer p { margin: .65rem 0 0; font-size: .94rem; }
     max-height: 22rem;
     aspect-ratio: 1.48;
     border-radius: .55rem;
-    outline: none;
     background: radial-gradient(ellipse at 45% 18%, #344e63, var(--navy) 85%);
     margin-bottom: 1.2rem;
   }
-  .hero-art img { top: 54%; width: min(77%, 25rem); height: auto; transform: translate(-50%, -50%); }
+  .hero-art img {
+    top: 50%;
+    width: calc(100% - 2.5rem);
+    height: calc(100% - 2.5rem);
+    transform: translate(-50%, -50%);
+  }
   .hero .lead { grid-row: 4; margin-bottom: 0; }
   .hero .actions { grid-row: 5; display: grid; gap: .65rem; margin-top: 1rem; }
   .hero .actions .button { min-height: 3.25rem; border-radius: .35rem; }
