@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = { contactEmail: string | null };
