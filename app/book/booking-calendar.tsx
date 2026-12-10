@@ -43,7 +43,7 @@ export default function BookingCalendar({ contactEmail }: Props) {
   const nights = checkIn && checkOut ? Math.round((checkOut.getTime() - checkIn.getTime()) / 86400000) : 0;
   const subject = encodeURIComponent("Edison Nook preferred-date request");
   const body = encodeURIComponent(
-    `Hello,\\n\\nI’d like to request these dates at Edison Nook:\\n\\nGuest name: ${guestName.trim()}\\nGuest email: ${guestEmail.trim()}\\nCheck-in: ${checkIn ? prettyDate(checkIn) : ""}\\nCheck-out: ${checkOut ? prettyDate(checkOut) : ""}\\nGuests: ${guests}\\n\\nI understand this is only a request. The dates are not confirmed, and no payment is being made. Please let me know whether these dates can be accommodated.\\n\\nThank you!`,
+    `Hello,\n\nI’d like to request these dates at Edison Nook:\n\nGuest name: ${guestName.trim()}\nGuest email: ${guestEmail.trim()}\nCheck-in: ${checkIn ? prettyDate(checkIn) : ""}\nCheck-out: ${checkOut ? prettyDate(checkOut) : ""}\nGuests: ${guests}\n\nI understand this is only a request. The dates are not confirmed, and no payment is being made. Please let me know whether these dates can be accommodated.\n\nThank you!`,
   );
   const requestHref = contactEmail && checkIn && checkOut && guestName.trim() && guestEmail.trim()
     ? `mailto:${contactEmail}?subject=${subject}&body=${body}`
