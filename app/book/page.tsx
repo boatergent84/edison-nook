@@ -18,7 +18,7 @@ export default function Book() {
       <p className="kicker">Planned opening · January 2027</p>
       <h1>Coming <em>Up North.</em></h1>
       <div className="prelaunch-note" role="status"><strong>Reservations aren’t open yet.</strong> We’re preparing Edison Nook for a planned January 2027 opening. This calendar is for preferred-date inquiries only; it does not show availability or reserve a stay.</div>
-      <p className="booking-intro">Have a future trip in mind? Choose preferred dates and guest count to send us an inquiry. We’ll share updates as the opening gets closer.</p>
+      <p className="booking-intro">Have a trip in mind? Choose your preferred dates, then email us a request with your contact details. We’ll follow up by email; a request is not a confirmed booking, and no payment is collected.</p>
       <BookingCalendar contactEmail={contactEmail} />
       <div className="actions">
         <Link className="text-link" href="/compare">Why book direct when reservations open</Link>
