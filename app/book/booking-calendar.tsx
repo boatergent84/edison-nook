@@ -41,11 +41,18 @@ export default function BookingCalendar({ contactEmail }: Props) {
   }, [month]);
 
   const nights = checkIn && checkOut ? Math.round((checkOut.getTime() - checkIn.getTime()) / 86400000) : 0;
-  const subject = encodeURIComponent("Edison Nook opening update");
+  const subject = encodeURIComponent("Edison Nook preferred-date request");
   const body = encodeURIComponent(
-    `Hello,\n\nI’m interested in a future stay at Edison Nook.\n\nPreferred check-in: ${checkIn ? prettyDate(checkIn) : ""}\nPreferred check-out: ${checkOut ? prettyDate(checkOut) : ""}\nGuests: ${guests}\n\nPlease send me an update when reservations open. I understand these dates are not confirmed.\n\nThank you!`,
+    `Hello,\\n\\nI’d like to request these dates at Edison Nook:\\n\\nGuest name: ${guestName.trim()}\\nGuest email: ${guestEmail.trim()}\\nCheck-in: ${checkIn ? prettyDate(checkIn) : ""}\\nCheck-out: ${checkOut ? prettyDate(checkOut) : ""}\\nGuests: ${guests}\\n\\nI understand this is only a request. The dates are not confirmed, and no payment is being made. Please let me know whether these dates can be accommodated.\\n\\nThank you!`,
   );
-  const requestHref = contactEmail ? `mailto:${contactEmail}?subject=${subject}&body=${body}` : null;
+  const requestHref = contactEmail && checkIn && checkOut && guestName.trim() && guestEmail.trim()
+    ? `mailto:${contactEmail}?subject=${subject}&body=${body}`
+    : null;
+
+  function sendRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (requestHref) window.location.href = requestHref;
+  }
 
   function selectDate(date: Date) {
     if (date < earliestDate) return;
@@ -108,12 +115,21 @@ export default function BookingCalendar({ contactEmail }: Props) {
           <div><dt>Check-out</dt><dd>{checkOut ? prettyDate(checkOut) : "Choose a date"}</dd></div>
           {nights > 0 && <div><dt>Length</dt><dd>{nights} {nights === 1 ? "night" : "nights"}</dd></div>}
         </dl>
-        <label className="guest-count" htmlFor="guest-count">Guests
-          <input id="guest-count" type="number" min="1" step="1" value={guests} onChange={(event) => setGuests(event.target.value)} />
-        </label>
-        {checkIn && checkOut ? (
-          requestHref ? <a className="button booking-submit" href={requestHref}>Request an opening update</a> : <p className="booking-contact-note">Your preferred dates are selected. Contact details will be added soon.</p>
-        ) : <p className="booking-prompt">Choose preferred dates after the planned January 2027 opening.</p>}
+        <form className="booking-request-form" onSubmit={sendRequest}>
+          <label className="guest-count" htmlFor="guest-count">Guests
+            <input id="guest-count" type="number" min="1" step="1" value={guests} onChange={(event) => setGuests(event.target.value)} required />
+          </label>
+          {checkIn && checkOut ? <>
+            <label className="booking-contact-field" htmlFor="guest-name">Your name
+              <input id="guest-name" type="text" autoComplete="name" value={guestName} onChange={(event) => setGuestName(event.target.value)} required />
+            </label>
+            <label className="booking-contact-field" htmlFor="guest-email">Your email
+              <input id="guest-email" type="email" autoComplete="email" value={guestEmail} onChange={(event) => setGuestEmail(event.target.value)} required />
+            </label>
+            {contactEmail ? <button className="button booking-submit" type="submit">Email date request</button> : <p className="booking-contact-note">Email requests are being set up. Please check back soon.</p>}
+            {contactEmail && <p className="booking-request-note">This opens an email addressed to Edison Nook. Review it and press Send in your email app. This is only a request; no payment is collected and your dates are not confirmed.</p>}
+          </> : <p className="booking-prompt">Choose preferred dates for your trip. You can request them before online payments are available.</p>}
+        </form>
       </aside>
     </div>
   );
