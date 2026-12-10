@@ -232,8 +232,12 @@ footer p { margin: .65rem 0 0; font-size: .94rem; }
 .stay-dates dd { margin: 0; color: var(--navy); font-weight: 650; text-align: right; }
 .guest-count { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .7rem; border-top: 1px solid var(--line); color: #65717d; }
 .guest-count input { width: 5rem; padding: .45rem .55rem; border: 1px solid var(--line); color: var(--navy); font: inherit; }
+.booking-contact-field { display: grid; gap: .4rem; margin-top: .9rem; color: #65717d; font-size: .9rem; }
+.booking-contact-field input { width: 100%; padding: .65rem .7rem; border: 1px solid var(--line); color: var(--navy); font: inherit; }
+.booking-request-form input:focus-visible, .booking-submit:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .booking-submit { display: flex; width: 100%; margin-top: 1.25rem; }
-.booking-prompt, .booking-contact-note { margin: 1.25rem 0 0; padding: .8rem; background: #fff; font-size: .9rem; }
+.booking-prompt, .booking-contact-note, .booking-request-note { margin: 1.25rem 0 0; padding: .8rem; background: #fff; font-size: .9rem; }
+.booking-request-note { color: #65717d; line-height: 1.5; }
 .calendar-day:focus-visible, .calendar-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .prelaunch-note { margin-block: 1.3rem; padding: 1rem 1.2rem; border-left: 3px solid var(--gold); background: var(--paper); }
 .prelaunch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 2rem; }
